@@ -643,3 +643,66 @@ the MongoDB pod and retrieving the previously stored record.
 
 ![Final Cluster Verification](screenshots/18-final-cluster-verification.png)
 
+
+## Additional Testing Evidence
+
+
+### 01 cluster ready
+
+![01 cluster ready](screenshots/01-cluster-ready.png)
+
+
+### 02 local api testing
+
+![02 local api testing](screenshots/02-local-api-testing.png)
+
+
+### 03 docker image
+
+![03 docker image](screenshots/03-docker-image.png)
+
+
+### 04 storage and services
+
+![04 storage and services](screenshots/04-storage-and-services.png)
+
+
+### 05 mongodb statefulset
+
+![05 mongodb statefulset](screenshots/05-mongodb-statefulset.png)
+
+
+### 10 security verification
+
+![10 security verification](screenshots/10-security-verification.png)
+
+
+### 11 autoscaling under load
+
+![11 autoscaling under load](screenshots/11-autoscaling-under-load.png)
+
+
+### 12 hpa scaling events
+
+![12 hpa scaling events](screenshots/12-hpa-scaling-events.png)
+
+
+### 13 autoscaling scale down
+
+![13 autoscaling scale down](screenshots/13-autoscaling-scale-down.png)
+
+
+### 14 final verification
+
+![14 final verification](screenshots/14-final-verification.png)
+
+
+### 19 automated api tests
+
+![19 automated api tests](screenshots/19-automated-api-tests.png)
+
+
+### 20 cluster verification script
+
+![20 cluster verification script](screenshots/20-cluster-verification-script.png)
+
