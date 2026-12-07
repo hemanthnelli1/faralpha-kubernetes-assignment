@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env*
+screenshots/
+k8s/
+tests/
+scripts/
+README.md
