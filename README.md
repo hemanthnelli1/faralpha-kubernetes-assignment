@@ -1,4 +1,4 @@
-# FarAlpha â€“ Kubernetes Deployment Assignment
+# FarAlpha – Kubernetes Deployment Assignment
 
 
 
@@ -94,47 +94,47 @@ flowchart TD
 
 faralpha-kubernetes-assignment/
 
-â”œâ”€â”€ app.py
+├── app.py
 
-â”œâ”€â”€ Dockerfile
+├── Dockerfile
 
-â”œâ”€â”€ requirements.txt
+├── requirements.txt
 
-â”œâ”€â”€ .gitignore
+├── .gitignore
 
-â”œâ”€â”€ .dockerignore
+├── .dockerignore
 
-â”œâ”€â”€ README.md
+├── README.md
 
-â”œâ”€â”€ k8s/
+├── k8s/
 
-â”‚   â”œâ”€â”€ flask-deployment.yaml
+│   ├── flask-deployment.yaml
 
-â”‚   â”œâ”€â”€ flask-service.yaml
+│   ├── flask-service.yaml
 
-â”‚   â”œâ”€â”€ flask-hpa.yaml
+│   ├── flask-hpa.yaml
 
-â”‚   â”œâ”€â”€ mongodb-statefulset.yaml
+│   ├── mongodb-statefulset.yaml
 
-â”‚   â”œâ”€â”€ mongodb-service.yaml
+│   ├── mongodb-service.yaml
 
-â”‚   â”œâ”€â”€ mongodb-init.yaml
+│   ├── mongodb-init.yaml
 
-â”‚   â”œâ”€â”€ mongodb-pv.yaml
+│   ├── mongodb-pv.yaml
 
-â”‚   â””â”€â”€ mongodb-pvc.yaml
+│   └── mongodb-pvc.yaml
 
-â”œâ”€â”€ scripts/
+├── scripts/
 
-â”‚   â”œâ”€â”€ deploy.ps1
+│   ├── deploy.ps1
 
-â”‚   â””â”€â”€ verify.ps1
+│   └── verify.ps1
 
-â”œâ”€â”€ tests/
+├── tests/
 
-â”‚   â””â”€â”€ test\_api.py
+│   └── test_api.py
 
-â””â”€â”€ screenshots/
+└── screenshots/
 
 ```
 
@@ -172,7 +172,7 @@ Execute the deployment script:
 
 ```powershell
 
-powershell -ExecutionPolicy Bypass -File .\\scripts\\deploy.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1
 
 ```
 
@@ -188,7 +188,7 @@ Verify the deployment:
 
 ```powershell
 
-powershell -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
 
 ```
 
@@ -215,17 +215,11 @@ Open http://localhost:8080 in a browser.
 
 
 | Method | Endpoint | Description |
-
 |---|---|---|
-
 | GET | / | Welcome message and current timestamp |
-
 | GET | /data | Retrieve stored records |
-
 | POST | /data | Insert a JSON record |
-
 | GET | /health | Application health check |
-
 | GET | /ready | MongoDB connectivity check |
 
 
@@ -279,17 +273,11 @@ Invoke-RestMethod http://localhost:8080/ready
 
 
 | Resource | Flask | MongoDB |
-
 |---|---|---|
-
 | CPU Request | 200m | 200m |
-
 | CPU Limit | 500m | 500m |
-
 | Memory Request | 250M | 250M |
-
 | Memory Limit | 500M | 500M |
-
 | Initial Replicas | 2 | 1 |
 
 
@@ -405,21 +393,13 @@ All seven automated API tests passed.
 
 
 | Test | Result |
-
 |---|---|
-
 | Home endpoint | PASS |
-
 | Health endpoint | PASS |
-
 | Readiness endpoint | PASS |
-
 | Data insertion | PASS |
-
 | Data retrieval | PASS |
-
 | Invalid JSON validation | PASS |
-
 | Database failure handling | PASS |
 
 
