@@ -503,3 +503,143 @@ The project demonstrates a functional Kubernetes-based Flask and MongoDB applica
 
 
 Portfolio: https://hemanthnelli.vercel.app/
+
+## Docker Image Build and Registry Push
+
+To build and publish the image to Docker Hub:
+
+```powershell
+docker build -t faralpha-flask:v1 .
+docker login
+docker tag faralpha-flask:v1 YOUR_DOCKERHUB_USERNAME/faralpha-flask:v1
+docker push YOUR_DOCKERHUB_USERNAME/faralpha-flask:v1
+```
+
+Replace YOUR_DOCKERHUB_USERNAME with your Docker Hub username.
+For registry-based deployment, update the image field in
+k8s/flask-deployment.yaml accordingly.
+
+The tested local deployment uses Minikube's image build
+functionality without requiring an external registry.
+Registry publishing instructions are provided but were not executed.
+
+## Kubernetes DNS Resolution
+
+CoreDNS provides internal DNS-based service discovery in Kubernetes.
+
+The Flask application connects to MongoDB using the service
+hostname mongodb on port 27017.
+
+The fully qualified service DNS name in the default namespace is:
+
+mongodb.default.svc.cluster.local
+
+Kubernetes resolves this hostname to the MongoDB Service IP.
+Using a Service instead of hardcoded pod IP addresses ensures
+connectivity even when MongoDB pods are recreated.
+
+Internal DNS resolution was verified from the Flask container.
+
+## Resource Requests and Limits Explained
+
+Resource requests determine the resources Kubernetes considers
+when scheduling containers onto nodes.
+
+Both Flask and MongoDB request 200m CPU and 250M memory.
+
+Resource limits restrict maximum container resource consumption.
+Both containers have limits of 500m CPU and 500M memory.
+
+CPU usage above the limit can result in throttling.
+Exceeding the memory limit can result in an OOMKilled container.
+
+The HPA calculates CPU utilization relative to CPU requests.
+A 70% target with a 200m CPU request corresponds to an average
+CPU usage of approximately 140m per Flask pod.
+
+## Design Choices and Alternatives
+
+- Deployment for Flask: The application is stateless and supports horizontal replication.
+- StatefulSet for MongoDB: Provides stable pod identity for the database workload.
+- NodePort for Flask: Enables local access without requiring a cloud load balancer.
+- ClusterIP for MongoDB: Keeps database access internal to the cluster.
+- Headless Service: Supports stable StatefulSet network identity.
+- Static PV and PVC: Simple persistent storage suitable for single-node Minikube.
+- Kubernetes Secrets: Avoid hardcoding database credentials in application code.
+- Dedicated database user: Restricts application permissions instead of using root credentials.
+- Gunicorn: Provides a WSGI server suitable for container execution.
+- HPA: Automatically adjusts replicas instead of requiring manual scaling.
+
+For production, dynamically provisioned storage, managed databases,
+Ingress, TLS and external secret management would be considered.
+
+## Python Virtual Environment
+
+A Python virtual environment isolates project dependencies,
+prevents package version conflicts and makes development
+environments easier to reproduce.
+
+## Autoscaling Test Method and Results
+
+Traffic was generated from a BusyBox pod using 30 concurrent
+wget request loops targeting the Flask Service.
+
+The HPA was monitored using kubectl get hpa, kubectl top pods
+and Kubernetes scaling events.
+
+| Stage | Observed Result |
+|---|---|
+| Initial replicas | 2 |
+| CPU target | 70% |
+| Observed CPU utilization under load | Approximately 190% |
+| Scale-up | 2 to 4 to 5 replicas |
+| Scale-down after removing load | 5 to 4 to 2 replicas |
+| Final CPU utilization | 1% |
+| Final pod restarts | 0 |
+
+The final test was performed using the specified CPU and memory
+requests and limits.
+
+## Testing Issues and Resolutions
+
+The initial readiness unit test failed because the database
+client was not mocked correctly. The mock was corrected and
+all seven automated API tests passed.
+
+Database persistence was verified by inserting data, recreating
+the MongoDB pod and retrieving the previously stored record.
+
+## Screenshot Evidence
+
+### Kubernetes Deployment
+
+![Kubernetes Deployment](screenshots/06-kubernetes-deployment.png)
+
+### API Testing
+
+![API Testing](screenshots/07-kubernetes-api-testing.png)
+
+### Browser Access
+
+![Browser Access](screenshots/08-browser-access.png)
+
+### MongoDB Persistence and Recovery
+
+![Persistence Recovery](screenshots/09-persistence-recovery.png)
+
+### HPA Scale-Up
+
+![HPA Scale Up](screenshots/15-final-hpa-scale-up.png)
+
+### HPA Scaling Events
+
+![HPA Events](screenshots/16-final-hpa-events.png)
+
+### HPA Scale-Down
+
+![HPA Scale Down](screenshots/17-final-hpa-scale-down.png)
+
+### Final Cluster Verification
+
+![Final Cluster Verification](screenshots/18-final-cluster-verification.png)
+
